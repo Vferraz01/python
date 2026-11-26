@@ -18,7 +18,12 @@ Instruções:
 # Desafio extra: dá para resolver em uma linha, sem if. Releia a seção 1.
 # ---------------------------------------------------------------------------
 def eh_par(numero):
-    pass
+#    if numero % 2 == 0:
+#        return True
+#    else:
+#        return False
+# ou a seguinte forma, que é mais simples e direta:
+    return numero % 2 == 0
 
 
 # ---------------------------------------------------------------------------
@@ -27,7 +32,8 @@ def eh_par(numero):
 # Exemplo: maior_de_dois(3, 8) -> 8
 # ---------------------------------------------------------------------------
 def maior_de_dois(a, b):
-    pass
+
+    return a > b and a or b
 
 
 # ---------------------------------------------------------------------------
@@ -36,8 +42,13 @@ def maior_de_dois(a, b):
 # Exemplo: classificar_numero(-5) -> "negativo"
 # ---------------------------------------------------------------------------
 def classificar_numero(numero):
-    pass
-
+    if numero > 0:
+        return "positivo"
+    elif numero < 0:
+        return "negativo"
+    else:
+        return "zero"
+    
 
 # ---------------------------------------------------------------------------
 # Exercício 4: Situação do aluno
@@ -47,7 +58,13 @@ def classificar_numero(numero):
 # Exemplo: situacao_aluno(6.5) -> "Recuperação"
 # ---------------------------------------------------------------------------
 def situacao_aluno(media_final):
-    pass
+    if media_final >= 7:
+        return "Aprovado"
+    elif media_final < 5:
+        return "Reprovado"
+    else:
+        return "Recuperação"
+    
 
 
 # ---------------------------------------------------------------------------
@@ -57,8 +74,14 @@ def situacao_aluno(media_final):
 # Dica: teste com números repetidos, como (5, 5, 1) e (1, 5, 5).
 # ---------------------------------------------------------------------------
 def maior_de_tres(a, b, c):
-    pass
+#    if a >= b and a >= c:
+#        return a
+#    elif b >= a and b >= c:
+#        return b
+#    else:
+#        return c
 
+    return a if a >= b and a >= c else b if b >= a and b >= c else c
 
 # ---------------------------------------------------------------------------
 # Exercício 6: Voto no Brasil
@@ -68,8 +91,14 @@ def maior_de_tres(a, b, c):
 # Exemplo: situacao_voto(17) -> "facultativo"
 # ---------------------------------------------------------------------------
 def situacao_voto(idade):
-    pass
+#    if idade < 16:
+#        return "não vota"
+#    elif idade >= 18 and idade < 70:
+#        return "obrigatório"
+#    else:
+#        return "facultativo"
 
+    return "não vota" if idade < 16 else "obrigatório" if idade >= 18 and idade < 70 else "facultativo"
 
 # ---------------------------------------------------------------------------
 # Exercício 7: Ano bissexto
@@ -81,8 +110,15 @@ def situacao_voto(idade):
 # Dica: "divisível por 4" é o mesmo que "resto da divisão por 4 é zero".
 # ---------------------------------------------------------------------------
 def eh_bissexto(ano):
-    pass
-
+  # versão resumida, sem if, usando apenas operadores lógicos:
+  #  return ano % 4 == 0 and ano % 100 != 0 or ano % 400 == 0
+    
+    if ano % 4 == 0 and ano % 100 != 0:
+        return True
+    elif ano % 400 == 0:
+        return True
+    else:
+        return False
 
 # ---------------------------------------------------------------------------
 # Exercício 8: Frete
@@ -95,8 +131,15 @@ def eh_bissexto(ano):
 #   calcular_frete(100, True)  -> 25
 # ---------------------------------------------------------------------------
 def calcular_frete(valor_compra, expresso):
-    pass
+    if valor_compra >= 200:
+        frete = 0
+    else:
+        frete = 15
+    
+    if expresso:
+        frete += 10
 
+    return frete
 
 # ---------------------------------------------------------------------------
 # Exercício 9: Comissão de vendas
@@ -109,7 +152,14 @@ def calcular_frete(valor_compra, expresso):
 # Exemplo: comissao(8000) -> 560.0
 # ---------------------------------------------------------------------------
 def comissao(total_vendas):
-    pass
+    if total_vendas <= 5000:
+        percentual = 0.05
+    elif total_vendas <= 10000:
+        percentual = 0.07
+    else:
+        percentual = 0.10
+
+    return round(total_vendas * percentual, 2)
 
 
 # ---------------------------------------------------------------------------
@@ -124,8 +174,15 @@ def comissao(total_vendas):
 #           (1, 2, 10) -> "inválido"
 # ---------------------------------------------------------------------------
 def tipo_triangulo(a, b, c):
-    pass
-
+#    if a >= b + c or b >= a + c or c >= a + b:
+#        return "inválido"
+#    elif a == b == c:
+#        return "equilátero"
+#    elif a == b or a == c or b == c:
+#       return "isósceles"
+#    else:
+#        return "escaleno"
+    return "inválido" if a >= b + c or b >= a + c or c >= a + b else "equilátero" if a == b == c else "isósceles" if a == b or a == c or b == c else "escaleno"
 
 # ---------------------------------------------------------------------------
 # Exercício 11: Pedra, papel e tesoura
@@ -137,7 +194,12 @@ def tipo_triangulo(a, b, c):
 # primeiro e depois pense: em quais casos o jogador 1 vence?
 # ---------------------------------------------------------------------------
 def jokenpo(jogador1, jogador2):
-    pass
+    if jogador1 == jogador2:
+        return "empate"
+    if (jogador1 == "pedra" and jogador2 == "tesoura") or (jogador1 == "tesoura" and jogador2 == "papel") or (jogador1 == "papel" and jogador2 == "pedra"):
+        return "jogador 1"
+    return "jogador 2"
+
 
 
 # ---------------------------------------------------------------------------
@@ -158,4 +220,13 @@ def jokenpo(jogador1, jogador2):
 # uma hora.
 # ---------------------------------------------------------------------------
 def valor_estacionamento(minutos):
-    pass
+    if minutos <= 15:
+        return 0
+    elif minutos <= 60:
+        return 8
+    else:
+        minutos_extras = minutos - 60
+        horas_adicionais = minutos_extras // 60
+        if minutos_extras % 60 > 0:
+            horas_adicionais += 1
+        return 8 + (horas_adicionais * 4)
