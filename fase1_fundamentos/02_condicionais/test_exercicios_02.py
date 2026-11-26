@@ -28,6 +28,7 @@ def test_02_maior_de_dois():
     assert maior_de_dois(8, 3) == 8
     assert maior_de_dois(5, 5) == 5
     assert maior_de_dois(-2, -9) == -2
+    assert maior_de_dois(0, -5) == 0
 
 
 def test_03_classificar_numero():
