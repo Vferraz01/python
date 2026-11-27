@@ -23,7 +23,10 @@ Instruções:
 # Exemplo: soma_ate(5) -> 15   (1 + 2 + 3 + 4 + 5)
 # ---------------------------------------------------------------------------
 def soma_ate(n):
-    pass
+    soma = 0
+    for total in range(1, n+1):
+        soma = soma + total
+    return soma
 
 
 # ---------------------------------------------------------------------------
@@ -34,7 +37,10 @@ def soma_ate(n):
 # Dica: qual deve ser o valor inicial do acumulador numa multiplicação?
 # ---------------------------------------------------------------------------
 def fatorial(n):
-    pass
+    fatorial_n = 1
+    for total in range(1, n+1):
+        fatorial_n = fatorial_n * total
+    return fatorial_n
 
 
 # ---------------------------------------------------------------------------
@@ -44,7 +50,11 @@ def fatorial(n):
 # Exemplo: contar_pares(1, 10) -> 5   (2, 4, 6, 8, 10)
 # ---------------------------------------------------------------------------
 def contar_pares(inicio, fim):
-    pass
+    numeros_pares = 0
+    for total in range(inicio, fim+1):
+        if total % 2 == 0:
+            numeros_pares = numeros_pares + 1
+    return numeros_pares
 
 
 # ---------------------------------------------------------------------------
@@ -55,7 +65,11 @@ def contar_pares(inicio, fim):
 # Dica: seção 4 da lição (.lower() e o operador in).
 # ---------------------------------------------------------------------------
 def contar_vogais(texto):
-    pass
+    qtd_vogais = 0
+    for letra in texto:
+        if letra.lower() in "aeiou":
+            qtd_vogais = qtd_vogais + 1
+    return qtd_vogais
 
 
 # ---------------------------------------------------------------------------
@@ -66,7 +80,10 @@ def contar_vogais(texto):
 #       "a" + "b" é diferente de "b" + "a".
 # ---------------------------------------------------------------------------
 def inverter_texto(texto):
-    pass
+    t_invertido = ""
+    for letra in texto:
+        t_invertido = letra + t_invertido
+    return t_invertido
 
 
 # ---------------------------------------------------------------------------
@@ -81,8 +98,12 @@ def inverter_texto(texto):
 # Dica: o "\n" vai ENTRE as linhas. Como evitar colocar um depois da última?
 # ---------------------------------------------------------------------------
 def tabuada(n):
-    pass
-
+    tabuada_n = ""
+    for total in range(1, 11):
+        tabuada_n = tabuada_n + f"{n} x {total} = {n * total}\n"
+    
+    return tabuada_n.rstrip("\n")  # remove o último "\n" do texto
+    
 
 # ---------------------------------------------------------------------------
 # Exercício 7: Soma dos dígitos
@@ -91,7 +112,12 @@ def tabuada(n):
 # Dica: use while com % 10 e // 10 (seção 5 da lição).
 # ---------------------------------------------------------------------------
 def soma_digitos(numero):
-    pass
+    soma = 0
+    while numero > 0:
+        soma = soma + (numero % 10)
+        numero = numero // 10
+    return soma
+    
 
 
 # ---------------------------------------------------------------------------
@@ -101,7 +127,10 @@ def soma_digitos(numero):
 # Exemplo: potencia(2, 10) -> 1024
 # ---------------------------------------------------------------------------
 def potencia(base, expoente):
-    pass
+    resultado = 1
+    for total in range(1, expoente + 1):
+        resultado = resultado * base
+    return resultado
 
 
 # ---------------------------------------------------------------------------
@@ -113,7 +142,12 @@ def potencia(base, expoente):
 #       Se encontrar um, já sabe a resposta (seção 6 da lição).
 # ---------------------------------------------------------------------------
 def eh_primo(numero):
-    pass
+    if numero <= 1:
+        return False
+    for total in range(2, numero):
+        if numero % total == 0:
+            return False
+    return True
 
 
 # ---------------------------------------------------------------------------
@@ -129,7 +163,11 @@ def eh_primo(numero):
 # Faça um teste de mesa com mdc(12, 18) antes de programar.
 # ---------------------------------------------------------------------------
 def mdc(a, b):
-    pass
+    while b != 0:
+        resto = a % b
+        a = b
+        b = resto
+    return a
 
 
 # ---------------------------------------------------------------------------
@@ -145,7 +183,21 @@ def mdc(a, b):
 #       vai ENTRE os itens.
 # ---------------------------------------------------------------------------
 def fizzbuzz(n):
-    pass
+    resultado = ""
+    for total in range(1, n + 1):
+        if total % 3 == 0 and total % 5 == 0:
+            resultado = resultado + "FizzBuzz"
+        elif total % 3 == 0:
+            resultado = resultado + "Fizz"
+        elif total % 5 == 0:
+            resultado = resultado + "Buzz"
+        else:
+            resultado = resultado + str(total)
+        
+        if total < n:
+            resultado = resultado + ", "
+    
+    return resultado
 
 
 # ---------------------------------------------------------------------------
@@ -161,4 +213,9 @@ def fizzbuzz(n):
 # Dica: você não sabe quantos meses serão. Qual laço usar?
 # ---------------------------------------------------------------------------
 def meses_para_meta(deposito_mensal, taxa_mensal, meta):
-    pass
+    saldo = 0
+    meses = 0
+    while saldo < meta:
+        saldo = saldo + (saldo * taxa_mensal / 100) + deposito_mensal
+        meses = meses + 1
+    return meses
