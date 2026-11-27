@@ -61,7 +61,7 @@ Quando terminar um módulo (ou travar em algum exercício), faça commit e me pe
 
 - [x] 01: Variáveis e operações
 - [x] 02: Condicionais (`if`/`elif`/`else`)
-- [ ] 03: Laços (`for`/`while`)
+- [x] 03: Laços (`for`/`while`)
 - [ ] 04: Funções
 - [ ] 05: Listas e tuplas
 - [ ] 06: Strings
